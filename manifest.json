@@ -1,0 +1,16 @@
+{
+  "name": "Ankara Fashion \u2014 Boutique Store",
+  "short_name": "Ankara Fashion",
+  "description": "The Neighborhood's Signature Style. Modest & Plus-Size Women's Boutique (XL\u20138XL) in Mount Lavinia, Sri Lanka.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF5F2",
+  "theme_color": "#B83B78",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

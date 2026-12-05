@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Ankara Fashion — Boutique Catalog (XL–8XL)</title>
+  <meta name="description" content="The Neighborhood's Signature Style. Modest & Plus-Size Women's Boutique (Free Size, S–L, XL–8XL) in Mount Lavinia, Sri Lanka." />
+  <meta name="theme-color" content="#B83B78" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ankara Fashion — The Neighborhood's Signature Style" />
+  <meta property="og:description" content="Shop curated modest & plus-size dresses (XL–8XL) with island-wide Sri Lanka delivery and Mount Lavinia showroom pickup." />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1D0s2DC3Qk6ORV6pM2mS04fCmsp3mYvg_=w800" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="syncBar" class="sync-bar hidden"></div>
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <header style="background:#FFF;border-bottom:1px solid var(--border);padding:12px 14px;">
+    <div class="container row-between" style="padding:0;gap:10px;">
+      <div class="row-flex" style="gap:10px;">
+        <img id="brandLogo" src="./icon.svg" alt="Ankara Fashion" referrerpolicy="no-referrer" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid var(--border);" />
+        <div>
+          <div id="brandTitle" style="font-family:Georgia,serif;font-weight:800;font-size:17px;letter-spacing:0.4px;">Ankara Fashion</div>
+          <div style="font-size:10px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;">The Neighborhood's Signature Style</div>
+        </div>
+      </div>
+      <div class="row-flex" style="gap:6px;">
+        <button id="btnWishOpen" type="button" class="btn btn-soft btn-sm">♥ <span id="wishCount">0</span></button>
+        <button id="btnBagOpen" type="button" class="btn btn-primary btn-sm">Bag (<span id="bagCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Shop My Size Bar -->
+  <div class="my-size-bar">
+    <div class="container" style="padding:0;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <span style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">Shop My Size</span>
+        <span id="mySizeHint" style="font-size:11px;color:var(--accent);font-weight:700;"></span>
+      </div>
+      <div id="sizePills" class="pill-scroll"></div>
+    </div>
+  </div>
+
+  <main class="container stack" style="padding-top:12px;padding-bottom:72px;">
+    <!-- Delivery & Trust Banner -->
+    <div id="deliveryBanner" class="delivery-strip">
+      <span>Island-wide delivery &amp; Mount Lavinia showroom pickup</span>
+      <button id="btnHeroWa" type="button" class="btn btn-soft btn-sm">WhatsApp Us</button>
+    </div>
+
+    <!-- Search + Collection Chips -->
+    <div class="card stack" style="gap:10px;">
+      <div class="row-flex" style="gap:8px;">
+        <input id="qSearch" type="search" class="inp" placeholder="Search by code (AF-001), dress, color, fabric..." style="flex:1;" />
+        <select id="selSort" class="inp" style="width:auto;min-width:128px;">
+          <option value="featured">Featured</option>
+          <option value="newest">New Arrivals</option>
+          <option value="price_asc">Price: Low–High</option>
+          <option value="price_desc">Price: High–Low</option>
+        </select>
+      </div>
+      <div id="collectionChips" class="pill-scroll"></div>
+      <div id="categoryChips" class="pill-scroll"></div>
+      <div id="deepBar" class="row-flex" style="gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #F4EAE5;">
+        <select id="selOccasion" class="inp" style="width:auto;min-width:125px;font-size:12px;"><option value="">All Occasions</option></select>
+        <select id="selFabric" class="inp" style="width:auto;min-width:115px;font-size:12px;"><option value="">All Fabrics</option></select>
+        <label class="row-flex" style="font-size:12px;color:var(--muted);gap:4px;cursor:pointer;">
+          <input id="chkInStock" type="checkbox" checked /> In Stock Only
+        </label>
+        <button id="btnClearFilters" type="button" class="btn btn-soft btn-sm hidden">Clear Filters</button>
+      </div>
+    </div>
+
+    <!-- Recently Viewed Strip -->
+    <div id="recentWrap" class="hidden">
+      <div class="row-between" style="margin-bottom:6px;">
+        <span style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;">Recently Viewed</span>
+      </div>
+      <div id="recentStrip" class="pill-scroll"></div>
+    </div>
+
+    <!-- Result Count -->
+    <div class="row-between">
+      <div id="resultSummary" style="font-size:12px;color:var(--muted);font-weight:600;">Loading collection...</div>
+      <div id="cacheStatus" style="font-size:11px;color:var(--muted);"></div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="prodGrid" class="grid-cards"></div>
+    <div id="loadMoreWrap" class="hidden" style="text-align:center;margin-top:8px;">
+      <button id="btnLoadMore" type="button" class="btn btn-soft">Load More Dresses</button>
+    </div>
+
+    <footer style="text-align:center;font-size:11px;color:var(--muted);padding:18px 8px;border-top:1px solid var(--border);margin-top:12px;">
+      <div><strong>Ankara Fashion</strong> • Dhakshinarama Road, Mount Lavinia • 074 028 5558 • @ankarafashionlk</div>
+      <div style="margin-top:4px;">Privacy: We only use order &amp; delivery details you submit to confirm and dispatch your order.</div>
+    </footer>
+  </main>
+
+  <!-- Fit-Confidence Product Detail Modal (PDP) -->
+  <div id="pdpModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:560px;max-height:92vh;overflow-y:auto;padding:0;">
+      <div class="row-between" style="padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;">
+        <strong id="pdpCode" style="font-size:13px;">AF-000</strong>
+        <div class="row-flex" style="gap:6px;">
+          <button id="pdpHeart" type="button" class="btn btn-soft btn-sm">♡</button>
+          <button id="pdpClose" type="button" class="btn btn-soft btn-sm">✕</button>
+        </div>
+      </div>
+      <div style="padding:14px;" class="stack">
+        <div id="pdpGalleryStage" class="gallery-stage">
+          <img id="pdpImg" src="" alt="" referrerpolicy="no-referrer" style="width:100%;max-height:460px;object-fit:contain;display:block;margin:0 auto;cursor:zoom-in;" />
+          <button id="pdpPrev" type="button" class="gallery-nav hidden" style="left:8px;">‹</button>
+          <button id="pdpNext" type="button" class="gallery-nav hidden" style="right:8px;">›</button>
+        </div>
+        <div id="pdpThumbs" class="pill-scroll"></div>
+        <div>
+          <div class="row-between" style="align-items:flex-start;gap:8px;">
+            <h2 id="pdpTitle" style="margin:0;font-family:Georgia,serif;font-size:19px;"></h2>
+            <div id="pdpPrice" style="font-weight:800;font-size:17px;color:var(--accent);white-space:nowrap;"></div>
+          </div>
+          <div id="pdpMeta" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+        </div>
+        <div>
+          <div class="row-between" style="margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:800;">Select Size</span>
+            <button id="btnFitGuideToggle" type="button" class="btn btn-soft btn-sm">📏 Size &amp; Fit Guide</button>
+          </div>
+          <div id="pdpSizes" class="row-flex" style="flex-wrap:wrap;gap:6px;"></div>
+          <div id="pdpStockNote" style="margin-top:6px;"></div>
+        </div>
+        <div id="fitGuideBox" class="card hidden" style="background:var(--bg);padding:10px 12px;">
+          <div style="font-size:12px;font-weight:800;margin-bottom:4px;">Garment Measurements &amp; Fit Notes</div>
+          <div id="fitGuideContent" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+        <div id="pdpDesc" style="font-size:13px;line-height:1.5;color:var(--ink);"></div>
+        <div id="pdpDeliveryNote" style="font-size:12px;color:var(--muted);background:var(--bg);padding:8px 10px;border-radius:10px;border:1px solid var(--border);"></div>
+        <div class="row-flex" style="gap:8px;">
+          <button id="pdpAddBag" type="button" class="btn btn-primary" style="flex:1;">Add to Bag</button>
+          <button id="pdpWa" type="button" class="btn btn-soft">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:460px;max-height:85vh;overflow-y:auto;">
+      <div class="row-between" style="margin-bottom:10px;">
+        <strong>Saved Wishlist</strong>
+        <button id="wishClose" type="button" class="btn btn-soft btn-sm">✕</button>
+      </div>
+      <div id="wishList" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- Bag & Public Order Request Modal -->
+  <div id="bagModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:480px;max-height:92vh;overflow-y:auto;">
+      <div class="row-between" style="margin-bottom:10px;">
+        <strong>Your Shopping Bag</strong>
+        <button id="bagClose" type="button" class="btn btn-soft btn-sm">✕</button>
+      </div>
+      <div id="bagItems" class="stack"></div>
+      <div id="bagTotals" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:13px;"></div>
+
+      <div id="orderFormWrap" class="stack hidden" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <strong style="font-size:13px;">Place Order Request</strong>
+        <input id="ordHp" type="text" class="hp-field" tabindex="-1" autocomplete="off" />
+        <input id="ordName" type="text" class="inp" placeholder="Your Full Name *" />
+        <input id="ordPhone" type="tel" class="inp" placeholder="WhatsApp Phone (e.g. 077 123 4567) *" />
+        <textarea id="ordAddr" class="inp" rows="2" placeholder="Delivery Address (or write 'Showroom Pickup')"></textarea>
+        <select id="ordPayPref" class="inp">
+          <option value="COD">Cash on Delivery (COD)</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Showroom Pickup">Mount Lavinia Showroom Pickup</option>
+        </select>
+        <input id="ordNote" type="text" class="inp" placeholder="Optional note (e.g. preferred delivery day)" />
+        <button id="btnSubmitOrder" type="button" class="btn btn-primary">Submit Order Request</button>
+        <button id="btnBagWaOnly" type="button" class="btn btn-soft">Or Inquire Directly on WhatsApp</button>
+      </div>
+
+      <div id="orderPausedNote" class="hidden" style="margin-top:12px;padding:10px;border-radius:10px;background:var(--bg);font-size:12px;color:var(--muted);">
+        Online order requests are temporarily paused. Tap below to send your bag directly on WhatsApp!
+        <button id="btnBagWaPaused" type="button" class="btn btn-primary" style="width:100%;margin-top:8px;">Send Bag on WhatsApp</button>
+      </div>
+
+      <div id="orderSuccessBox" class="hidden stack" style="margin-top:12px;padding:14px;border-radius:12px;background:#FFF7FA;border:1px solid #F0C4DA;">
+        <strong style="color:var(--accent);font-size:15px;">Order Request Received</strong>
+        <div id="orderSuccessText" style="font-size:13px;line-height:1.5;"></div>
+        <button id="btnOrderSuccessWa" type="button" class="btn btn-primary">Confirm Availability on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/store.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Ankara Fashion — Curated Selection</title>
+  <meta name="theme-color" content="#B83B78" />
+  <meta property="og:title" content="Ankara Fashion — Your Curated Dress Selection" />
+  <meta property="og:description" content="Tap to view the dresses picked specially for you and choose your favorites." />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1D0s2DC3Qk6ORV6pM2mS04fCmsp3mYvg_=w800" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="syncBar" class="sync-bar hidden"></div>
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <header style="background:#FFF;border-bottom:1px solid var(--border);padding:12px 14px;">
+    <div class="container row-between" style="padding:0;">
+      <div>
+        <div id="pkBrand" style="font-family:Georgia,serif;font-weight:800;font-size:17px;">Ankara Fashion</div>
+        <div style="font-size:11px;color:var(--muted);">Curated Selection For You</div>
+      </div>
+      <a href="./index.html" class="btn btn-soft btn-sm">Full Store</a>
+    </div>
+  </header>
+
+  <main class="container stack" style="padding-top:14px;padding-bottom:96px;">
+    <div id="pkList" class="stack">
+      <div class="card" style="text-align:center;padding:24px;color:var(--muted);">Loading your curated selection...</div>
+    </div>
+  </main>
+
+  <div id="pkFooter" class="hidden" style="position:fixed;bottom:0;left:0;right:0;background:#FFF;border-top:1px solid var(--border);padding:12px 14px;z-index:40;">
+    <div class="container stack" style="padding:0;gap:8px;">
+      <input id="pkNote" type="text" class="inp" placeholder="Optional note (e.g. preferred size or color)..." />
+      <button id="btnPkSubmit" type="button" class="btn btn-primary" style="width:100%;">Confirm Selection &amp; Open WhatsApp</button>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/pick.js"></script>
+</body>
+</html>
